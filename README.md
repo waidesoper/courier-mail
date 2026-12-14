@@ -163,6 +163,31 @@ After a rebuild, press the reload button for the extension on `chrome://extensio
 an extension page, not a web app: the UI needs `chrome.*` APIs, so opening the Vite dev server in
 a normal tab will not work.
 
+## Release
+
+```bash
+npm run release patch     # 0.1.0 -> 0.1.1
+npm run release minor     # 0.1.0 -> 0.2.0
+npm run release major     # 0.1.0 -> 1.0.0
+npm run release 1.4.2     # exact version
+```
+
+One command does the whole release. It bumps the version in `package.json`, `package-lock.json`
+and `public/manifest.json`, builds, writes `release/courier-<version>.zip` with `manifest.json` at
+the top of the archive, commits the bump, tags it, pushes and creates the GitHub release with the
+zip attached.
+
+It needs a clean working tree, the `gh` command, and `gh auth login` done once. `--dry-run` does the
+bump, build and zip, then puts the version files back and deletes the zip, so nothing is committed
+or published:
+
+```bash
+npm run release minor -- --dry-run
+```
+
+Use `gh release delete <tag> --cleanup-tag` to remove a release that came out wrong; the commit and
+the tag then need to be undone by hand.
+
 ## Architecture
 
 ```
