@@ -1,10 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Courier",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Microsoft 365 mail, calendar and contacts with delegated mailboxes and send-as.",
   "minimum_chrome_version": "116",
-  "permissions": ["identity", "storage", "tabs", "alarms", "offscreen"],
+  "permissions": [
+    "identity",
+    "storage",
+    "tabs",
+    "alarms",
+    "offscreen"
+  ],
   "host_permissions": [
     "https://graph.microsoft.com/*",
     "https://login.microsoftonline.com/*",
@@ -12,7 +18,10 @@
     "https://outlook.office365.com/*",
     "https://outlook.office365.us/*"
   ],
-  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -26,8 +35,13 @@
   ],
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
