@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Courier",
+  "version": "0.1.0",
+  "description": "Microsoft 365 mail, calendar and contacts with delegated mailboxes and send-as.",
+  "minimum_chrome_version": "116",
+  "permissions": ["identity", "storage", "tabs", "alarms", "offscreen"],
+  "host_permissions": [
+    "https://graph.microsoft.com/*",
+    "https://login.microsoftonline.com/*",
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.office365.us/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "mailto",
+      "name": "Courier",
+      "uriTemplate": "app.html?mailto=%s"
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Courier",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
